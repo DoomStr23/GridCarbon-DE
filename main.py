@@ -15,7 +15,7 @@ def main():
     # ENTSO-E requires timezone-aware timestamps (Europe/Berlin for Germany)
     tz = 'Europe/Berlin'
     end = pd.Timestamp.now(tz=tz)
-    start = end - pd.Timedelta(days=1) # Fetch exactly the last 24 hours
+    start = end - pd.Timedelta(days=100) # Fetch exactly the last 100 days
     
     country_code = 'DE_LU'  # The official bidding zone for Germany-Luxembourg
 
