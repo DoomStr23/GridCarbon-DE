@@ -1,16 +1,22 @@
+# Import our new module!
 from data_fetcher import fetch_entsoe_data
+from data_processor import clean_generation_data, calculate_co2_intensity
 
 def main():
     try:
-        # 1. Use our modular function to get the data
+        # 1. Use our function to get the data
         raw_df = fetch_entsoe_data(days=100)
         
-        # 2. Display the results
-        print("\n Successfully fetched data! Here are the last 5 hours:\n")
-        print(raw_df.tail())
+        # 2. Clean the data and calculate CO2
+        clean_df = clean_generation_data(raw_df)
+        final_df = calculate_co2_intensity(clean_df)
         
-        # 3. Save it
-        raw_df.to_csv("generation_data.csv")
+        # 3. Display the results
+        print("\n Successfully processed data! Here are the last 5 hours:\n")
+        print(final_df.tail())
+        
+        # 4. Save it
+        final_df.to_csv("generation_data.csv")
         print("\n Data saved to 'generation_data.csv'")
         
     except Exception as e:
