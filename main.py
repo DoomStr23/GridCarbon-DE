@@ -1,6 +1,7 @@
 # Import our new module!
 from data_fetcher import fetch_entsoe_data
 from data_processor import clean_generation_data, calculate_co2_intensity
+from visualiser import create_dashboard
 
 def main():
     try:
@@ -15,7 +16,10 @@ def main():
         print("\n Successfully processed data! Here are the last 5 hours:\n")
         print(final_df.tail())
         
-        # 4. Save it
+        # 4. Generate the dashboard
+        create_dashboard(final_df)
+        
+        # 5. Save it
         final_df.to_csv("generation_data.csv")
         print("\n Data saved to 'generation_data.csv'")
         
