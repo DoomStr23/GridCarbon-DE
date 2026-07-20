@@ -18,8 +18,8 @@ def clean_generation_data(df):
     total_generation = df.sum(axis=1)
     grouped_df['Other'] = total_generation - (grouped_df['Wind'] + grouped_df['Solar'] + grouped_df['Coal'] + grouped_df['Gas'])
 
-    # Resample from 15-minute intervals to Hourly (H) to smooth out the data
-    hourly_df = grouped_df.resample('H').mean()
+    # Resample from 15-minute intervals to Hourly (h) to smooth out the data
+    hourly_df = grouped_df.resample('h').mean()
     return hourly_df
 
 def calculate_co2_intensity(df):
