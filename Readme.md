@@ -16,8 +16,10 @@ This modular Python project is aimed to analyze European energy market data:
 
 **1. Install Dependencies**
 
+```bash
 python -m venv venv
 .\venv\Scripts\activate  # On Windows
+pip install pandas entsoe-py python-dotenv plotly
 
 
 **2. Add your ENTSO-E API Key**
